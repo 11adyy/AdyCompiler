@@ -20,7 +20,7 @@
 #include <lir/instplan/instplan.h>
 
 int main(int argc, char* argv[]) {
-    config_t cfg = { .system.arch_timings = "/Users/Noah/Documents/Repositories/AdyCompiler/src/lir/instplan/Ivy_Bridge.trgapl" };
+    config_t cfg = { .system.arch_timings = "src/lir/instplan/Ivy_Bridge.trgapl" };
     CONF_set_config(cfg);
 
     if (argc != 3) {
