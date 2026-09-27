@@ -135,12 +135,12 @@ Now the compiler removes comments and resolves definitions and conditional direc
 
 In short, the code above looks like this after preprocessing:
 ```apl
-#line 0 "/Users/Noah/Documents/Repositories/AdyCompiler/tests/test_code/preproc/print_h.apl"
-#line 0 "/Users/Noah/Documents/Repositories/AdyCompiler/tests/test_code/preproc/string_h.apl"
+#line 0 "tests/test_code/preproc/print_h.apl"
+#line 0 "tests/test_code/preproc/string_h.apl"
 function strlen(ptr i8 s) -> i64;
-#line 4 "/Users/Noah/Documents/Repositories/AdyCompiler/tests/test_code/preproc/print_h.apl"
+#line 4 "tests/test_code/preproc/print_h.apl"
 function print(ptr i8 msg) -> i0;
-#line 2 "/Users/Noah/Documents/Repositories/AdyCompiler/tests/test_code/preproc/basic.apl"
+#line 2 "tests/test_code/preproc/basic.apl"
 @[entry("_main")]
 function main(i32 argc, ptr ptr i8 argv) {
     arr msg[0, i8] = "Hello world!";
@@ -182,7 +182,7 @@ The code from the [Sample code snippet](#sample-code-snippet) section produces t
 ```
 line=1, type=17, data=[{],
 line=3, type=1, data=[code_utesting/prep/print_h.apl],
-line=3, type=1, data=[/Users/Noah/Documents/Repositories/AdyCompiler/tests/code_utesting/prep/string_h.apl],
+line=3, type=1, data=[tests/code_utesting/prep/string_h.apl],
 line=3, type=65, data=[function],
 line=3, type=66, data=[strlen],
 line=3, type=15, data=[(],
