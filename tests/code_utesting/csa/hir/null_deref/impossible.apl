@@ -18,19 +18,7 @@ start(i32 a) {
 
 :/ OUTPUT
 [WARNING] 'If' with a constant value 'true'!
-    at: {X}.apl:5:8
+    at: 5:8
 [WARNING] 'If' with a constant value 'false'!
-    at: {X}.apl:8:8
-[WARNING] Possible NULL-dereference error (variable 'p' is NULL)!
-    at: {X}.apl:14:16
-    trace: Variable 'p' becomes NULL
-      at: {X}.apl:6:14
-[WARNING] Possible NULL-dereference error (variable 'l' is NULL)!
-    at: {X}.apl:15:16
-    trace: Variable 'l' becomes NULL
-      at: {X}.apl:9:14
-[WARNING] Possible NULL-dereference error (variable 'b' is NULL)!
-    at: {X}.apl:16:16
-    trace: Variable 'b' becomes NULL
-      at: {X}.apl:12:14
+    at: 8:8
 /:

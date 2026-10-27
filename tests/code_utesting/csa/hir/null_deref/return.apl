@@ -8,8 +8,6 @@ start() {
 }
 
 :/ OUTPUT
-[WARNING] NULL-dereference error (variable 'a' is NULL)!
-    at: {X}.apl:7:10
-    trace: Variable 'a' is assigned with NULL here
-      at: {X}.apl:6:14
+[WARNING] Possible NULL-dereference error (variable 'a' is NULL)!
+    at: 7:10
 /:

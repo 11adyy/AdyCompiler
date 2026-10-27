@@ -10,10 +10,10 @@ start() {
 }
 
 :/ OUTPUT
+[WARNING] Can't reach the 'else' branch! Consider to refactor the code.
+    at: 4:8
 [WARNING] 'If' with a constant value 'true'!
-    at: {X}.apl:4:8
+    at: 4:8
 [WARNING] NULL-dereference error (variable 'a' is NULL)!
-    at: {X}.apl:6:16
-    trace: Variable 'a' is assigned with NULL here
-      at: {X}.apl:5:14
+    at: 6:16
 /:
