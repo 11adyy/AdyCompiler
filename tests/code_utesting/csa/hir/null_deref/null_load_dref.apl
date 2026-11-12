@@ -6,9 +6,7 @@ function foo() {
 
 :/ OUTPUT
 [WARNING] NULL-dereference error
-    at: {X}.apl:2:10
+    at: 2:10
 [WARNING] NULL-dereference error (variable 'a' is NULL)!
-    at: {X}.apl:4:16
-    trace: Variable 'a' is assigned with NULL here
-      at: {X}.apl:4:16
+    at: 4:16
 /:

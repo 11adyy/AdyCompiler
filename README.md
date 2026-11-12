@@ -1,17 +1,22 @@
 ![Cover](docs/media/APL_cover.png)
 
 # AdyCompiler
-AdyCompiler is a compact hobby compiler for the `Ady Programming Language` (APL), inspired by C's low-level explicitness and parts of Rust's syntax. Its primary purpose is to study compilation, code optimization, translation, and low-level code generation. It is also my personal testbed for compiler experiments.
+
+AdyCompiler is a compact hobby compiler for the `Ady Programming Language` (APL), inspired by C's low-level explicitness and parts of Rust's and Go's syntax. Its primary purpose is to study compilation, code optimization, translation, and low-level code generation. It is also my personal testbed for compiler experiments such as compact models, annotation "suprimacy" and symtable compression.
 
 - *This README is still in progress.*
 
 # Main idea of this project
-The main goal of this project is to learn compiler architecture and eventually port the compiler to my other project, `AdyOS`. The personal motivation is simple: I want to write programs for my own OS inside my own OS.
 
-Given my bias toward `assembly` and `C`, APL is intended to stay as low-level as possible. Some convenience features may still be added later, especially around strings, such as built-in concatenation and comparison.
+The aim of this project is to learn compiler architecture and eventually port the compiler to my other project, `AdyOS`. The personal motivation is simple: I want to write programs for my own OS inside my own OS.
+
+Additional, I want to track my progress via changelogs, documentations and this README to record all essential steps in compiler development.
+
+Given my bias toward `assembly` and `C` languages, `APL` is intended to stay as low-level as possible. Some convenience features may still be added later, especially around strings, such as built-in concatenation and comparison. I don't want to create another `C++` or `Rust`, `Zig` or any other "modern" system language. I want to show that real system lanugages such as `C` still can be usable even in modern tasks and use cases.
 
 # Summary
-This `README` contains the main information about the compiler and the implementation approaches I learned while building it. In short, it is an attempt to collect the most useful notes for building a similar optimizing compiler, or a better one.
+
+This `README` contains the main information about the compiler and the implementation approaches I've already learned while building it. In short, it is an attempt to collect the most useful notes for building a similar optimizing compiler, or a better one.
 
 This repository also includes a [documentation site](https://11adyy.github.io/AdyCompiler/#/) with related content and interactive sections. The navigation below provides quick links to the main topics in this file.
 
@@ -57,14 +62,16 @@ This repository also includes a [documentation site](https://11adyy.github.io/Ad
    - [Example of generated code](#example-of-generated-code)
 
 ## Introduction
-This compiler is not primarily about creating a language with complex syntax and high-level abstractions. APL now has value-layout containers, but it still avoids a large object model and keeps the interesting work in the compiler pipeline. The main goal is to implement modern code optimization techniques, observe how input code can be transformed into a higher-performance version of itself, and test ideas such as neural-network-based heuristics and compressed symbol tables. This `README` describes what has been implemented so far. </br>
 
-In short, APL has an `EBNF-defined` [[?]](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form) syntax, its own [VS Code extension](https://github.com/11adyy/apl-vscode), and a small [documentation site](https://11adyy.github.io/AdyCompiler/). If you are more interested in the language than in the compiler pipeline, start with the documentation site. </br>
+This project is not primarily about creating a language with complex syntax and high-level abstractions. The main goal is to implement modern/popular code optimization techniques, observe how input code can be transformed into a higher-performance version of itself, and test ideas such as neural-network-based heuristics and compressed symbol tables. This `README` describes what has been implemented so far.
+
+In short, APL has an `EBNF-defined` [[?]](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form) syntax, its own [VS Code extension](https://github.com/11adyy/apl-vscode), and a small [documentation site](https://11adyy.github.io/AdyCompiler/). If you are more interested in the language than in the compiler pipeline, I would recommend to start with the documentation site first.
 
 P.S.: *The language itself is not the main subject of this README, but while explaining each compiler layer I will use direct examples written in APL. Its surface grammar is close enough to C-like languages to make the examples readable.*
 
 ## Sample code snippet
-Let us start with the simple code snippet below. It demonstrates the general shape of APL, while leaving out some already supported features such as `while` loops, `syscall`, and condition operators, which are described later. </br>
+
+Let us start with a simple code snippet. One you can see right below this paragraph, and this code demonstrates the general shape of APL, while leaving out some already supported features such as `while` loops, `syscall`, and condition operators, which are described later.
 
 Every compilation starts from raw source code. The example below is a classic "Hello world" program. Later in this README, this example is compiled for my MacBook Pro 15" 2012 running macOS Catalina.
 
@@ -135,12 +142,12 @@ Now the compiler removes comments and resolves definitions and conditional direc
 
 In short, the code above looks like this after preprocessing:
 ```apl
-#line 0 "/Users/Noah/Documents/Repositories/AdyCompiler/tests/test_code/preproc/print_h.apl"
-#line 0 "/Users/Noah/Documents/Repositories/AdyCompiler/tests/test_code/preproc/string_h.apl"
+#line 0 "tests/test_code/preproc/print_h.apl"
+#line 0 "tests/test_code/preproc/string_h.apl"
 function strlen(ptr i8 s) -> i64;
-#line 4 "/Users/Noah/Documents/Repositories/AdyCompiler/tests/test_code/preproc/print_h.apl"
+#line 4 "tests/test_code/preproc/print_h.apl"
 function print(ptr i8 msg) -> i0;
-#line 2 "/Users/Noah/Documents/Repositories/AdyCompiler/tests/test_code/preproc/basic.apl"
+#line 2 "tests/test_code/preproc/basic.apl"
 @[entry("_main")]
 function main(i32 argc, ptr ptr i8 argv) {
     arr msg[0, i8] = "Hello world!";
@@ -182,7 +189,7 @@ The code from the [Sample code snippet](#sample-code-snippet) section produces t
 ```
 line=1, type=17, data=[{],
 line=3, type=1, data=[code_utesting/prep/print_h.apl],
-line=3, type=1, data=[/Users/Noah/Documents/Repositories/AdyCompiler/tests/code_utesting/prep/string_h.apl],
+line=3, type=1, data=[tests/code_utesting/prep/string_h.apl],
 line=3, type=65, data=[function],
 line=3, type=66, data=[strlen],
 line=3, type=15, data=[(],

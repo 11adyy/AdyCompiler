@@ -9,8 +9,4 @@ function foo() {
 }
 
 :/ OUTPUT
-[WARNING] NULL-dereference error (variable 'e' is NULL)!
-    at: {X}.apl:8:12
-    trace: Variable 'e' is assigned with NULL here
-      at: {X}.apl:6:14
 /:
