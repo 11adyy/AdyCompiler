@@ -1,4 +1,4 @@
-![Cover](docs/media/APL_cover.png))
+![Cover](docs/media/APL_cover.png)
 
 # AdyCompiler
 
