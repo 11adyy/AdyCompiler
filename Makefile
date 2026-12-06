@@ -241,7 +241,7 @@ std-test: ## Run std library tests, e.g. make std-test or make std-test STD_UTES
 	fi
 
 cli-test: $(OUTPUT) ## Run builder CLI tests.
-	cd tests && APLC_BINARY=$(abspath $(OUTPUT)) $(PYTHON) cli_testing.py
+	cd tests && APLC_BINARY=$(abspath $(OUTPUT)) $(PYTHON) test_compiler_cli.py
 
 vscode-docker-build: | check-vscode-src ## Build the VS Code extension Docker image.
 	docker build -t $(VSCODE_DOCKER_IMAGE) $(VSCODE_ABS_DIR)
