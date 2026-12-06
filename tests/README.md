@@ -37,7 +37,7 @@ python3 integrated_testing.py --run --module asm
 According to the existence of a custom memory manager in this project, we have an ability to track meamleaks in a convenient way. For the memleak debbuging, just use the next sequence of commands:
 ```bash
 python3 integrated_testing.py --run --module hir_dag --test-code dummy_data/test2.apl --extra-flags DMEM_OPERATION_LOGS
-python3 leaks.py --log-path <path_to_log>
+python3 tools/leaks.py --log-path <path_to_log>
 ```
 
 # Module testing
