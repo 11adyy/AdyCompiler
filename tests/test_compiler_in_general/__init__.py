@@ -13,6 +13,7 @@ Package layout:
 - ``runner``     per-test execution loop;
 - ``projects``   ``project.json`` multi-file project tests;
 - ``discovery``  test root and ``.apl`` file discovery;
+- ``builder``    test module builder (``CCBuilder``/``CCBuilderConfig``);
 - ``cli``        command line entry and build/test orchestration.
 """
 
