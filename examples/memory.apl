@@ -1,3 +1,4 @@
+#include <syscall_h.apl>
 #define ALLOC_BUFFER_SIZE 100000
 #define NULL              0 as ptr i0
 #define NULL_MM_NODE      0 as ptr mm_node

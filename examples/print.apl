@@ -1,3 +1,4 @@
+#include <syscall_h.apl>
 function _strlen(ptr i8 s) -> i32 {
     i32 l = 0;
     while dref s; {
